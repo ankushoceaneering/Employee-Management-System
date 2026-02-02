@@ -1,0 +1,206 @@
+<div class="employee-page">
+  <section class="panel list-panel">
+    <div class="panel-header">
+      <h2>Employees</h2>
+      <div class="toolbar">
+        <input
+          type="text"
+          name="search"
+          [(ngModel)]="searchTerm"
+          placeholder="Search by name, dept, email..."
+          class="search"
+        />
+        <button type="button" class="secondary" (click)="refreshEmployees()">
+          <i class="fa fa-refresh"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="empty" *ngIf="filteredEmployees.length === 0">
+      No employees found.
+    </div>
+
+    <div class="employee-list" *ngIf="filteredEmployees.length > 0">
+   <app-employee-detail-row
+     *ngFor="let emp of filteredEmployees; trackBy: trackByEmpId"
+     [emp]="emp"
+     [active]="emp.empId === employee.empId && isEditMode"
+     (editOutput)="editEmployee($event)"
+     (removeOutput)="deleteEmployee($event)"
+  ></app-employee-detail-row>
+
+    </div>
+  </section>
+
+  <section class="panel form-panel">
+    <div class="panel-header">
+      <h2>{{ isEditMode ? 'Update Employee' : 'Create Employee' }}</h2>
+
+      <div class="mode">
+        <span class="pill" [class.edit]="isEditMode">
+          {{ isEditMode ? 'Editing' : 'Creating' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Optional banners -->
+    <div class="banner success" *ngIf="successMessage">{{ successMessage }}</div>
+    <div class="banner error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+    <form #empForm="ngForm" class="employee-form" (ngSubmit)="onSubmit(empForm)">
+      <div class="field">
+        <label for="empName">Employee Name</label>
+        <input
+          id="empName"
+          name="empName"
+          type="text"
+          [(ngModel)]="employee.empName"
+          required
+          minlength="2"
+          (change)="updateVariable(employee.empName)"
+        />
+      </div>
+
+      <div class="field">
+        <label for="contactNo">Contact No</label>
+        <input
+          id="contactNo"
+          name="contactNo"
+          type="tel"
+          [(ngModel)]="employee.contactNo"
+          required
+          pattern="^[0-9]{10}$"
+          placeholder="10-digit number"
+        />
+        <small class="hint">Enter 10 digits (example: 9876543210)</small>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="employee.email"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="deptName">Department</label>
+        <input
+          id="deptName"
+          name="deptName"
+          type="text"
+          [(ngModel)]="employee.deptName"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="designation">Designation</label>
+        <input
+          id="designation"
+          name="designation"
+          type="text"
+          [(ngModel)]="employee.designation"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="createdDate">Created Date</label>
+        <input
+          id="createdDate"
+          name="createdDate"
+          type="date"
+          [(ngModel)]="employee.createdDate"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="userName">Username</label>
+        <input
+          id="userName"
+          name="userName"
+          type="text"
+          [(ngModel)]="employee.userName"
+          required
+        />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="employee.password"
+          required
+          minlength="6"
+        />
+      </div>
+
+      <div class="field">
+        <label for="sickLeaveBalance">Sick Leave Balance</label>
+        <input
+          id="sickLeaveBalance"
+          name="sickLeaveBalance"
+          type="number"
+          [(ngModel)]="employee.sickLeaveBalance"
+          required
+          min="0"
+        />
+      </div>
+
+      <div class="field">
+        <label for="paidLeaveBalance">Paid Leave Balance</label>
+        <input
+          id="paidLeaveBalance"
+          name="paidLeaveBalance"
+          type="number"
+          [(ngModel)]="employee.paidLeaveBalance"
+          required
+          min="0"
+        />
+      </div>
+
+      <div class="field">
+        <label for="role">Role</label>
+        <select
+          id="role"
+          name="role"
+          [(ngModel)]="employee.role"
+          required
+        >
+          <option value="" disabled>Select role</option>
+          <option value="Admin">Admin</option>
+          <option value="Hr">HR</option>
+          <option value="Employee">Employee</option>
+        </select>
+      </div>
+
+      <div class="actions">
+        <button type="submit" >
+          {{ isEditMode ? 'Update Employee' : 'Save Employee' }}
+        </button>
+
+        <button type="button" class="secondary" (click)="resetEmployee(empForm)">
+          Reset
+        </button>
+
+        <button
+          *ngIf="isEditMode"
+          type="button"
+          class="secondary"
+          (click)="cancelEdit(empForm)"
+        >
+          Cancel Edit
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+</div>

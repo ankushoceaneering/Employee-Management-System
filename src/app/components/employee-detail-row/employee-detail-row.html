@@ -1,0 +1,36 @@
+<div class="employee-card" [class.active]="active">
+  <div class="card-main">
+    <div class="name-row">
+      <span class="name">{{ emp.empName }}</span>
+      <span class="badge">{{ emp.role || 'N/A' }}</span>
+    </div>
+
+    <div class="meta">
+      <span class="meta-item"><b>ID:</b> {{ emp.empId }}</span>
+      <span class="meta-item"><b>Dept:</b> {{ emp.deptName }}</span>
+      <span class="meta-item"><b>Desg:</b> {{ emp.designation }}</span>
+    </div>
+
+    <div class="meta">
+      <span class="meta-item"><b>Email:</b> {{ emp.email }}</span>
+      <span class="meta-item"><b>Contact:</b> {{ emp.contactNo }}</span>
+    </div>
+
+    <div class="meta small">
+      <span class="meta-item"><b>Created:</b> {{ emp.createdDate || '-' }}</span>
+      <span class="meta-item">
+        <b>Leaves:</b> Sick {{ emp.sickLeaveBalance }} | Paid {{ emp.paidLeaveBalance }}
+      </span>
+    </div>
+  </div>
+
+  <div class="card-actions">
+    <button type="button" (click)="onEditClick()">
+      <i class="fa fa-pencil"></i>
+    </button>
+
+    <button type="button" class="danger" (click)="onDeleteClick()">
+      <i class="fa fa-trash"></i>
+    </button>
+  </div>
+</div>

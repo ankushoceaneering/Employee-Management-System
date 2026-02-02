@@ -1,0 +1,195 @@
+:host {
+  display: block;
+}
+
+/* Card container */
+.employee-card {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  background-color: rgb(23, 53, 36);
+  padding: 14px 14px;
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease, background 180ms ease;
+  overflow: hidden;
+  position: relative;
+}
+
+/* Hover lift */
+.employee-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(140, 190, 255, 0.28);
+  box-shadow:
+    0 14px 38px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Subtle glow strip on the left */
+.employee-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, rgba(130, 220, 255, 0.7), rgba(170, 120, 255, 0.35));
+  opacity: 0.0;
+  transition: opacity 200ms ease;
+}
+
+/* Active state (same logic you pass via [active]) */
+.employee-card.active {
+  border-color: rgba(120, 180, 255, 0.55);
+  background: rgba(20, 131, 98, 0.904);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.34),
+    0 0 0 3px rgba(120, 180, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+
+.employee-card.active::before {
+  opacity: 1;
+}
+
+/* Main content area */
+.card-main {
+  min-width: 0; /* allows ellipsis */
+}
+
+.name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.name {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.92);
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Role badge */
+.badge {
+  flex: 0 0 auto;
+  padding: 6px 10px;
+  border-radius: 999px;
+
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+
+  color: rgba(255, 255, 255, 0.90);
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Metadata rows */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 6px;
+}
+
+.meta.small {
+  opacity: 0.92;
+}
+
+.meta-item {
+  font-size: 0.86rem;
+  color: rgba(255, 255, 255, 0.80);
+  line-height: 1.25;
+}
+
+.meta-item b {
+  color: rgba(255, 255, 255, 0.92);
+  font-weight: 700;
+}
+
+/* Actions column */
+.card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+/* Buttons */
+.card-actions button {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+
+  background: rgba(0, 0, 0, 0.22);
+  color: rgba(255, 255, 255, 0.88);
+
+  cursor: pointer;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.card-actions button:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.10);
+  border-color: rgba(140, 190, 255, 0.35);
+}
+
+.card-actions button:active {
+  transform: translateY(0px) scale(0.98);
+}
+
+.card-actions button:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px rgba(120, 180, 255, 0.35),
+    0 10px 22px rgba(0, 0, 0, 0.30);
+}
+
+/* Danger delete button */
+.card-actions button.danger {
+  border-color: rgba(255, 90, 120, 0.28);
+  background: rgba(255, 40, 80, 0.13);
+}
+
+.card-actions button.danger:hover {
+  border-color: rgba(255, 90, 120, 0.55);
+  background: rgba(255, 40, 80, 0.22);
+}
+
+/* Icon sizing for Font Awesome */
+.card-actions i.fa {
+  font-size: 16px;
+}
+
+/* Responsive: stack actions horizontally on narrow screens */
+@media (max-width: 560px) {
+  .employee-card {
+    grid-template-columns: 1fr;
+  }
+
+  .card-actions {
+    flex-direction: row;
+    justify-content: flex-end;
+  }
+}
